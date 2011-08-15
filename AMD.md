@@ -1,5 +1,8 @@
 The Asynchronous Module Definition (**AMD**) API specifies a mechanism for defining modules such that the module and its dependencies can be asynchronously loaded. This is particularly well suited for the browser environment where synchronous loading of modules incurs performance, usability, debugging, and cross-domain access problems. This specification used to be called Modules Transport/C, but this specification is not primarily geared for transporting existing CommonJS modules, but for defining modules (although it can be used as a transport).
 
+* [Tests](https://github.com/amdjs/amdjs-tests)
+* [Discussion](https://groups.google.com/group/amd-implement)
+
 # API Specification
 
 ## define() function <a name="define"></a>
