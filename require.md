@@ -1,5 +1,8 @@
 The **require** function in an [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) implementation differs from the traditional [CommonJS require](http://wiki.commonjs.org/wiki/Modules/1.1.1#Require). There is a strong need for a callback-based require, since dynamically computed dependencies may load asynchronously.
 
+* [Tests](https://github.com/amdjs/amdjs-tests)
+* [Discussion](https://groups.google.com/group/amd-implement)
+
 # API Specification
 
 ## Local vs Global require <a name="localGlobal"></a>
