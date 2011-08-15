@@ -2,7 +2,7 @@ The Asynchronous Module Definition (**AMD**) API specifies a mechanism for defin
 
 # API Specification
 
-## define() function
+## define() function <a name="define"></a>
 
 The specification defines a single function "define" that is available as a free variable or a global variable. The signature of the function:
 
@@ -20,7 +20,7 @@ If the factory function returns a value (an object, function, or any value that 
 
 If both the first argument (module id) and the second argument (dependencies) are omitted, the module loader MAY choose to scan the factory function for dependencies in the form of require statements (literally in the form of require("module-string")). The first argument must literally be named require for this to work. In some situations module loaders may choose not to scan for dependencies due to code size limitations or lack of toString support on functions (Opera Mobile is known to lack toString support for functions). If either the first or second argument is present, the module loader SHOULD NOT scan for dependencies within the factory function.
 
-## define.amd property
+## define.amd property <a name="defineAmd"></a>
 
 To allow a clear indicator that a global define function (as needed for script src browser loading) conforms to the AMD API, any global define function SHOULD have a property called "amd" whose value is an object. This helps avoid conflict with any other existing JavaScript code that could have defined a define() function that does not conform to the AMD API.
 
@@ -41,11 +41,11 @@ The minimum definition:
     define.amd = {};
 ```
 
-## Transporting more than one module at a time
+## Transporting more than one module at a time <a name="transporting"></a>
 
 Multiple define calls can be made within a single script. The order of the define calls SHOULD NOT be significant. Earlier module definitions may specify dependencies that are defined later in the same script. It is the responsibility of the module loader to defer loading unresolved dependencies until the entire script is loaded to prevent unnecessary requests.
 
-# Examples
+# Examples <a name="examples"></a>
 
 ## Using require and exports
 
@@ -83,13 +83,13 @@ A dependency-free module can define a direct object literal:
    });
 ```
 
-# Global Variables
+# Global Variables <a name="global"></a>
 
 This specification reserves the global variable "define" for use in implementing this specification, the package metadata asynchronous definition API and is reserved for other future CommonJS APIs. Module loaders SHOULD not add additional methods or properties to this function.
 
 This specification reserves the global variable "require" for use by module loaders. Module loaders are free to use this global variable as they see fit. They may use the variable and add any properties or functions to it as desired for module loader specific functionality. They can also choose not to use "require" as well.
 
-## Usage notes
+## Usage notes <a name="usage"></a>
 
 It is recommended that define calls be in the literal form of 'define(...)' in order to work properly with static analysis tools (like build tools).
 
