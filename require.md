@@ -16,9 +16,7 @@ The **local** require is the require function passed to an [AMD define factory f
     });
 ```
 
-The rest of the API applies to the local require.
-
-There MAY be a **global** require function available, and if so, it MUST support the same API as the local require.
+There MAY be a **global** require function available, and if so, it MUST support the same API as the local require. The global require MAY support **require.config()**, but the local require MUST NOT implement require.config().
 
 Both local and global require  MAY support other APIs specific to the implementation.
 
@@ -61,5 +59,25 @@ Converts a String that is of the form **[module ID] + '.extension'** to an URL p
         //'modules/cart/templates/a.html'
         var templatePath = require('./templates/a.html');
 
+    });
+```
+
+## require.config(Object) <a name="globalConfig"></a>
+
+**This API MUST NOT be implemented for local require. It only applies to a global require.**
+
+Configures the implementation with information from the Object passed to require.config(). require.config() MAY return a require function that obeys the configuration. Example:
+
+```javascript
+    var configuredRequire = require.config({
+        baseUrl: 'scripts'
+    });
+
+    //If an implementation only supports one environment for require
+    // or has a default environment for require, the developer could just
+    //use require() instead of configuredRequire here.
+    configuredRequire(['a', 'b'], function (a, b) {
+        //a and be are now loaded according to the configuration
+        //passed to require.config()
     });
 ```
