@@ -27,13 +27,19 @@ Both local and global require  MAY support other APIs specific to the implementa
 
 Synchronously returns the module export for the module ID represented by the String argument. Based on the [CommonJS Modules 1.1.1 require](http://wiki.commonjs.org/wiki/Modules/1.1.1#Require).
 
-Example:
+It MUST throw an error if the module has not already been loaded and evaluated. In particular, the synchronous call to require MUST NOT try to dynamically fetch the module if it is not already loaded, but throw an error instead.
+
+Dependencies can be found in an AMD module when this form of define() is used:
 
 ```javascript
     define(function (require) {
         var a = require('a');
     });
 ```
+
+The define factory function can be parsed for require('') calls (for instance by using a language parser or using Function.prototype.toString() and regexps) to find dependencies, load and execute the dependencies, then run the code above. In that manner, the require('a') call can return the module value.
+
+If **global require** is supported, then it can only return the module value for modules that have already been loaded. Use of global require(String) is normally just used in console debugging when inspecting modules that have already been loaded.
 
 ## require(Array, Function) <a name="requireArray"></a>
 
