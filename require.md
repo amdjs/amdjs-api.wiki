@@ -39,7 +39,7 @@ Dependencies can be found in an AMD module when this form of define() is used:
 
 The define factory function can be parsed for require('') calls (for instance by using a language parser or using Function.prototype.toString() and regexps) to find dependencies, load and execute the dependencies, then run the code above. In that manner, the require('a') call can return the module value.
 
-If **global require** is supported, then it can only return the module value for modules that have already been loaded. Use of global require(String) is normally just used in console debugging when inspecting modules that have already been loaded.
+If **global require** is supported, then it can only return the module value for modules that have already been loaded. Use of global require(String) is normally used just in console debugging when inspecting modules that have already been loaded.
 
 ## require(Array, Function) <a name="requireArray"></a>
 
