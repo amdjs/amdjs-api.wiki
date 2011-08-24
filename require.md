@@ -20,7 +20,7 @@ The **local** require is the require function passed to an [AMD define factory f
 ```
 The local require MAY support other APIs specific to the implementation.
 
-A **global** require function is one that is available in the global scope, similar to define(). The behavior a global require is not defined by this API, and for interoperability it should not be assumed. Normally there is an implementation-dependent API that will kick of module loading.
+A **global** require function is one that is available in the global scope, similar to define(). The behavior a global require is not defined by this API, and for interoperability it should not be assumed. Normally there is an implementation-dependent API that will kick off module loading.
 
 ## require(String) <a name="requireString"></a>
 
