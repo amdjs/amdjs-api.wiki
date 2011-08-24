@@ -18,10 +18,9 @@ The **local** require is the require function passed to an [AMD define factory f
         //the require in here is a local require.
     });
 ```
+The local require MAY support other APIs specific to the implementation.
 
-There MAY be a **global** require function available, and if so, it MUST support the same API as the local require. The global require MAY support **require.config()**, but the local require MUST NOT implement require.config().
-
-Both local and global require  MAY support other APIs specific to the implementation.
+A **global** require function is one that is available in the global scope, similar to define(). The behavior a global require is not defined by this API, and for interoperability it should not be assumed. Normally there is an implementation-dependent API that will kick of module loading.
 
 ## require(String) <a name="requireString"></a>
 
@@ -38,8 +37,6 @@ Dependencies can be found in an AMD module when this form of define() is used:
 ```
 
 The define factory function can be parsed for require('') calls (for instance by using a language parser or using Function.prototype.toString() and regexps) to find dependencies, load and execute the dependencies, then run the code above. In that manner, the require('a') call can return the module value.
-
-If **global require** is supported, then it can only return the module value for modules that have already been loaded. Use of global require(String) is normally used just in console debugging when inspecting modules that have already been loaded.
 
 ## require(Array, Function) <a name="requireArray"></a>
 
@@ -71,22 +68,3 @@ Converts a String that is of the form **[module ID] + '.extension'** to an URL p
     });
 ```
 
-## require.config(Object) <a name="globalConfig"></a>
-
-**This API MUST NOT be implemented for local require. It only applies to a global require.**
-
-Configures the implementation with information from the Object passed to require.config(). require.config() MAY return a require function that obeys the configuration. Example:
-
-```javascript
-    var configuredRequire = require.config({
-        baseUrl: 'scripts'
-    });
-
-    //If an implementation only supports one environment for require
-    // or has a default environment for require, the developer could just
-    //use require() instead of configuredRequire here.
-    configuredRequire(['a', 'b'], function (a, b) {
-        //a and be are now loaded according to the configuration
-        //passed to require.config()
-    });
-```
