@@ -12,6 +12,8 @@ The [almond API shim](https://github.com/jrburke/almond) is only used for built 
 
 If a loader gives clear instructions to its users about the hazards of loading scripts outside of the AMD loader, and if it should only be used with all-AMD code on a page, it can also set define.amd.jQuery to true.
 
+As an application developer, if your loader does not have this property set, you can manually set it in your application if you know you have full control over the page and are aware of the issue. In your top-level module/main.js, just set `define.amd.jQuery = true;` before loading any modules.
+
 In an ideal world, this special flag would not be needed. If jQuery was not as popular in third party libraries or had come out after broad AMD use, then there would be enough common understanding of the issues involved with third party code. However, due to jQuery's popularity in third party code, it was seen as best by the jQuery team to start slow with AMD registration and avoid errors that would be hard to track down and hard to fix, particularly if the AMD loader did not have any mitigations for it.
 
 Over time, this special check may be removed from the jQuery code, but for the initial rollout for AMD support, it was seen as a safer approach.
