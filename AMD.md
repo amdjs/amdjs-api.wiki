@@ -15,11 +15,26 @@ The specification defines a single function "define" that is available as a free
 
 ### id <a name="define-id"></a>
 
-The first argument, id, specifies the id of the module being defined. This argument is optional, and if it not present, the module id should default to the id of the module that the loader was requesting for the given response script. When present, the module id MUST be an absolute id (relative ids are not allowed).
+The first argument, id, is a string literal. It specifies the id of the module being defined. This argument is optional, and if it not present, the module id should default to the id of the module that the loader was requesting for the given response script. When present, the module id MUST be an "top-level" or absolute id (relative ids are not allowed).
+
+#### module id format <a name="define-id-notes"></a>
+
+Module ids can be used to identify the module being defined, and they are also used in the dependency array argument. Module ids in AMD are a superset of what is allowed in [CommonJS Module Identifiers](http://wiki.commonjs.org/wiki/Modules/1.1.1#Module_Identifiers). Quoting from that page:
+
+* A module identifier is a String of "terms" delimited by forward slashes.
+* A term must be a camelCase identifier, ".", or "..".
+* Module identifiers may not have file-name extensions like ".js".
+* Module identifiers may be "relative" or "top-level". A module identifier is "relative" if the first term is "." or "..".
+* Top-level identifiers are resolved off the conceptual module name space root.
+* Relative identifiers are resolved relative to the identifier of the module in which "require" is written and called.
+
+The CommonJS module id properties quoted above are normally used for JavaScript modules.
+
+If [[Loader-Plugins]] are supported in the AMD implementation, then "!" is used to separate the loader plugin's module id from the plugin's resource id. Since plugin resource ids can be extremely free-form, most characters should be allowed for plugin resource ids.
 
 ### dependencies <a name="define-dependencies"></a>
 
-The second argument, dependencies, is an array of the dependencies that are required by the module that is being defined. The dependencies must be resolved prior to the execution of the module factory function, and the resolved values should be passed as arguments to the factory function with argument positions corresponding to indexes in the dependencies array. 
+The second argument, dependencies, is an array literal of the module ids that are dependencies required by the module that is being defined. The dependencies must be resolved prior to the execution of the module factory function, and the resolved values should be passed as arguments to the factory function with argument positions corresponding to indexes in the dependencies array. 
 
 The dependencies ids may be relative ids, and should be resolved relative to the module being defined. In other words, relative ids are resolved relative to the module's id, and not the path used to find the module's id.
 
