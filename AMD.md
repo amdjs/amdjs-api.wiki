@@ -97,7 +97,7 @@ Sets up the module with ID of "alpha", that uses require, exports and the module
    });
 ```
 
-An anonymous module could be defined (module id derived from filename) that returns an object literal:
+An anonymous module that returns an object literal:
 
 ```javascript
    define(["alpha"], function (alpha) {
