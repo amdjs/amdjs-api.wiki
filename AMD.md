@@ -124,7 +124,7 @@ A module defined using the simplified CommonJS wrapping:
 ```javascript
    define(function (require, exports, module) {
      var a = require('a'),
-         b = require('b);
+         b = require('b');
 
      exports.action = function () {};
    });
