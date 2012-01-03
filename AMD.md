@@ -15,7 +15,7 @@ The specification defines a single function "define" that is available as a free
 
 ### id <a name="define-id"></a>
 
-The first argument, id, is a string literal. It specifies the id of the module being defined. This argument is optional, and if it not present, the module id should default to the id of the module that the loader was requesting for the given response script. When present, the module id MUST be an "top-level" or absolute id (relative ids are not allowed).
+The first argument, id, is a string literal. It specifies the id of the module being defined. This argument is optional, and if it not present, the module id should default to the id of the module that the loader was requesting for the given response script. When present, the module id MUST be a "top-level" or absolute id (relative ids are not allowed).
 
 #### module id format <a name="define-id-notes"></a>
 
