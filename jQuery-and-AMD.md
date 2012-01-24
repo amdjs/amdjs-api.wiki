@@ -6,7 +6,7 @@ This can cause problems for AMD code that is expecting a particular version of j
 
 If the loader has done one of those two things, then it should set define.amd.jQuery to true.
 
-For example, [RequireJS](http://requirejs.org) has a [jQuery: 'version string'](http://10.0.1.9/requirejs/dist/dist-site/docs/api.html#config-jQuery) config value it supports, and it only registers that version of jQuery as an AMD module. It also has a ['namespace' optimizer option](https://github.com/jrburke/r.js/blob/master/build/example.build.js#L160) that will place the define/require calls under a particular namespace, so that there is no global define call.
+For example, [RequireJS](http://requirejs.org) has a [jQuery: 'version string'](http://requirejs.org/docs/api.html#config-jQuery) config value it supports, and it only registers that version of jQuery as an AMD module. It also has a ['namespace' optimizer option](https://github.com/jrburke/r.js/blob/master/build/example.build.js#L160) that will place the define/require calls under a particular namespace, so that there is no global define call.
 
 The [almond API shim](https://github.com/jrburke/almond) is only used for built resources, and it should be used with a function wrapper around the code, so its require and define are not visible to the outside page.
 
