@@ -59,7 +59,7 @@ Converts a String that is of the form **[module ID] + '.extension'** to an URL p
 ```javascript
     //cart.js contents:
     define (function(require) {
-        //module ID part is './tmeplates/a'
+        //module ID part is './templates/a'
         //'.extension is '.html'
         //templatePath may end up to be something like
         //'modules/cart/templates/a.html'
