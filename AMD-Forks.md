@@ -4,7 +4,7 @@ The goal should be to land the optional AMD registration in the main upstream re
 
 There are other solutions to using non-AMD scripts in an AMD script loader. The [use](https://github.com/tbranyen/use.js/) and [wrap](https://github.com/geddesign/wrapjs) loader plugins are two such tools. Additionally, some AMD loaders may have special config options to make it easier.
 
-## Library List
+## Libary List
 
 Libraries should be listed in alphabetical order.
 
