@@ -152,12 +152,22 @@ If the dependencies argument is present, the module loader SHOULD NOT scan for d
 -->
 ## define.amd 属性 <a name="defineAmd"></a>
 
+<!--
 To allow a clear indicator that a global define function (as needed for script src browser loading) conforms to the AMD API, any global define function SHOULD have a property called "amd" whose value is an object. This helps avoid conflict with any other existing JavaScript code that could have defined a define() function that does not conform to the AMD API.
+-->
+为了清晰的标识标识全局函数（为浏览器加载script必须的）遵从AMD编程接口。任何全局函数**应该**有一个"amd"的属性，它的值为一个对象。这样可以防止与现有的定义了define函数但不遵从AMD编程接口的代码相冲突。
 
+<!--
 The properties inside the define.amd object are not specified at this time. It can be used by implementers who want to inform of other capabilities beyond the basic API that the implementation supports. 
+-->
+当前，define.amd对象的属性没有包含在本规范中。实现本规范的作者，可以用它通知超出本规范编程接口基本实现的额外能力。
 
+<!--
 Existence of the define.amd property with an object value indicates conformance with this API. If there is another version of the API, it will likely define another property, like define.amd2, to indicate implementations that conform to that version of the API.
+-->
+define.amd的存在表明函数遵循本规范。如果有另外一个版本的编程接口，那么应该定义另外一个属性，如define.amd2，表明实现只遵循该版本的编程接口。
 
+<!--
 An example of how it may be defined for an implementation that allows loading more than one version of a module in an environment:
 
 ```javascript
@@ -170,16 +180,44 @@ The minimum definition:
 ```javascript
     define.amd = {};
 ```
+-->
+一个如何定义同一个环境中允许多次加载同一个版本的模块的实现：
 
+```javascript
+    define.amd = {
+      multiversion: true
+    };
+```
+The minimum definition:
+
+```javascript
+    define.amd = {};
+```
+
+<!--
 ## Transporting more than one module at a time <a name="transporting"></a>
+-->
+## 一次输出多个模块 <a name="transporting"></a>
 
+<!--
 Multiple define calls can be made within a single script. The order of the define calls SHOULD NOT be significant. Earlier module definitions may specify dependencies that are defined later in the same script. It is the responsibility of the module loader to defer loading unresolved dependencies until the entire script is loaded to prevent unnecessary requests.
+-->
+在一个脚本中可以使用多次define调用。这些define调用的顺序**不应该**是重要的。早一些的模块定义中所指定的依赖，可以在同一脚本中晚一些定义。这被模块加载器用来延迟加载未解决的依赖，直到全部脚本加载完毕，防止没必要的请求。
 
+<!--
 # Examples <a name="examples"></a>
+-->
+# 例子 <a name="examples"></a>
 
+<!--
 ## Using require and exports
+-->
+## 使用 require 和 exports
 
+<!--
 Sets up the module with ID of "alpha", that uses require, exports and the module with ID of "beta":
+-->
+创建一个名为"alpha"的模块，使用了require，exports，和名为"beta"的模块:
 
 ```javascript
    define("alpha", ["require", "exports", "beta"], function (require, exports, beta) {
@@ -191,7 +229,10 @@ Sets up the module with ID of "alpha", that uses require, exports and the module
    });
 ```
 
+<!--
 An anonymous module that returns an object literal:
+-->
+一个返回对象的匿名模块：
 
 ```javascript
    define(["alpha"], function (alpha) {
@@ -203,7 +244,10 @@ An anonymous module that returns an object literal:
    });
 ```
 
+<!--
 A dependency-free module can define a direct object literal:
+-->
+一个没有依赖性的模块可以直接定义对象：
 
 ```javascript
    define({
@@ -212,8 +256,10 @@ A dependency-free module can define a direct object literal:
      }
    });
 ```
-
+<!--
 A module defined using the simplified CommonJS wrapping:
+-->
+一个使用了简单CommonJS转换的模块定义：
 
 ```javascript
    define(function (require, exports, module) {
@@ -224,18 +270,42 @@ A module defined using the simplified CommonJS wrapping:
    });
 ```
 
+<!--
 # Global Variables <a name="global"></a>
+-->
+# 全局变量 <a name="global"></a>
 
+<!--
 This specification reserves the global variable "define" for use in implementing this specification, the package metadata asynchronous definition API and is reserved for other future CommonJS APIs. Module loaders SHOULD not add additional methods or properties to this function.
+-->
+本规范保留全局变量"define"以用来实现本规范。包额外信息异步定义编程接口是为将来的CommonJS API保留的。模块加载器**不应**在此函数添加额外的方法或属性。
 
+<!--
 This specification reserves the global variable "require" for use by module loaders. Module loaders are free to use this global variable as they see fit. They may use the variable and add any properties or functions to it as desired for module loader specific functionality. They can also choose not to use "require" as well.
+-->
+本规范保留全局变量"require"被模块加载器使用。模块加载器可以自由的合适的情况下是哟娜个此全局变量。它可以使用这个变量或添加任何属性以完成模块加载器的特定功能。它同样也可以选择完全不使用"require"。
 
+<!--
 # Usage notes <a name="usage"></a>
+-->
+# 使用注意 <a name="usage"></a>
 
+<!--
 It is recommended that define calls be in the literal form of 'define(...)' in order to work properly with static analysis tools (like build tools).
+-->
+为了使静态分析工具（如build工具）可以正常工作，推荐使用字面上形如的'define(...)'。
 
+<!--
 # Relation to CommonJS <a name="commonjs-relation"></a>
+-->
+# 与CommonJS的关系 <a name="commonjs-relation"></a>
 
+<!--
 A version of this API started on the CommonJS wiki as a transport format, as Modules Transport/C, but it changed over time to also include a module definition API. Consensus was not reached on the CommonJS list about recommending this API as a module definition API. The API was transferred over to its own wiki and discussion group.
+-->
+一个关于本API的wiki开始在CommonJS wiki中创建了，作为中转的格式，模块中转。但是为了包含模块定义接口，随着时间而不断改变。在CommonJS列表中关于推荐本API作为模块定义API尚未达成一致。本API被转移到它自己的wiki和讨论组中。
 
+<!--
 AMD can be used as a transport format for CommonJS modules as long as the CommonJS module does not use computed, synchronous require('') calls. CommonJS code that use computed synchronous require('') code can be converted to use the callback-style [[require]] supported in most AMD loaders.
+-->
+AMD可以作为一个中转的版本作为CommonJS模块只要CommonJS咩有被用来同步的require调用。使用同步require调用的CommonJS代码可以被转换为使用回调风格的AMD模块加载器。
