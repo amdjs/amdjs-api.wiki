@@ -64,6 +64,7 @@ The package configuration object can either be:
     * **location**: String. Optional.
     * **main**: The module ID to use inside the package for the "main module".
 
+```javascript
     packages: [
         {
             name: 'dojo',
@@ -71,6 +72,7 @@ The package configuration object can either be:
             main:'main'
         }
     ]
+```
 
 ## map <a name="map"></a>
 
