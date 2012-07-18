@@ -63,7 +63,6 @@ The package configuration object can either be:
     * **name**: String. first segment of an absolute module ID (see String section immediately above).
     * **location**: String. Optional.
     * **main**: The module ID to use inside the package for the "main module".
-    * **map**: Object. Optional. See [details under the [map](#map) section.
 
     packages: [
         {
