@@ -11,7 +11,7 @@ Some common terms:
     * `some/very/long/name`
 * **first segment of a module ID prefix**: the part of a module ID up to the first slash, or the whole name if there are no slashes in the module ID. For the example above, `some` is the first segment.
 
-## baseUrl
+## baseUrl <a name="baseUrl"></a>
 
 String: Indicates the root used for ID-to-path resolutions. Relative paths are
 relative to the current working directory. In web browsers, the current working
@@ -25,7 +25,7 @@ Example:
 }
 ```
 
-## paths
+## paths <a name="paths"></a>
 
 Object. For specifying a path for a the given module ID prefix.
 
@@ -35,7 +35,7 @@ can either be:
 * String: a path value to use for the module ID prefix.  If it is a relative path, it it relative to baseUrl. It can be an absolute path, like `/top/level/dir` or ``//top/level/dir` or `http://some.domain.com/top/level/dir`.
 * Array: Optional. If the module loader provides a failover capability, the loader can allow an Array of String path values. If the loader cannot load the module at the first path in the Array, it can try the next path in the Array, and so on.
 
-## packages
+## packages <a name="packages"></a>
 
 Array of package configuration (packageConfig) objects. Package configuration
 is for traditional CommonJS packages, which has different path lookup rules
@@ -146,7 +146,7 @@ Example:
 
 In this example if 'some/oldmodule' asks for 'foo', it will get 'foo1.0', where if any other module who asks for 'foo' will get 'foo1.2'.
 
-## config
+## config <a name="config"></a>
 
 A configuration object available to modules that match the absolute module ID listed in the config object. Modules with a matching module ID can access the configuration object via `module.config`, which is an Object value. The Object value is mutable.
 
