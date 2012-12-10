@@ -178,3 +178,47 @@ define(['module'], function (module) {
 });
 ```
 
+## shim <a name="shim"></a>
+
+shim config allows the use of non-AMD, browser-globals scripts by specifying the dependencies and the global value to use as the exports object. It also allows running an "init" function whose result will be used as the export value for that module ID.
+
+Example for the module ID 'some/thing' that depends on an 'a' and 'b' and the global value at 'some.thing' with the string 'another' appended should be used as the module's export value:
+
+```javascript
+{
+    shim: {
+        'some/thing': {
+            deps: ['a', 'b'],
+            exports: 'some.thing',
+            init: function (a, b) {
+                return some.thing + 'another';
+            }
+        }
+    }
+}
+```
+
+* **deps**: Array of string module IDs. Optional. The dependencies that need to be executed before the script for 'some/thing' is executed.
+* **exports**: String. Optional. Represents the global property to use for the exports value for the shimmed script. Dot values are supported. So, a value of `"some.thing"` means "use the value at global.some.thing".
+* **init**: Function. Optional. Called after the shimmed script has executed. It is passed any module values for the dependencies specified in "deps". If the return value of this function is not `undefined`, then the value is used as the export, and takes precedence over any specified `"exports"` value.
+
+If "exports" and "init" are not needed for the script (common for plugins for other libraries, like jQuery plugins), then the shim config can just be the array that corresponds to the "deps" setting:
+
+```javascript
+{
+    shim: {
+        'another/thing': ['c', 'd']
+    }
+}
+```
+
+On builds:
+
+While not required to be conformant with this API, it is suggested that a define() wrapper is **not** placed around the shimmed script in a build/concatenation scenario. Many shimmed scripts declare their globals via a a simple `var globalValue = {}` in the script, and wrapping that code in a define() wrapper will result in that value not being global. If this shimmed script is used in combination with other shimmed scripts that depend on that global being there, there will likely be problems.
+
+So if a define() wrapper is not used around the shimmed script, the "deps" for the shimmed script should be placed in the built file before the shimmed script.
+
+Notes about the module ID used in the shim config ('some/thing' in the example):
+
+* other config, like baseUrl and paths, can be used in resolving the value for 'some/thing'.
+* It is a full, absolute module ID, not a module ID prefix.
