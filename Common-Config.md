@@ -222,3 +222,29 @@ Notes about the module ID used in the shim config ('some/thing' in the example):
 
 * other config, like baseUrl and paths, can be used in resolving the value for 'some/thing'.
 * It is a full, absolute module ID, not a module ID prefix.
+
+Example of shim config for two commonly used libraries, Backbone and underscore, and a jQuery plugin in a file named 'jquery.rotator.js':
+
+```javascript
+{
+    shim: {
+        //This version just specifies the
+        //dependency for the jQuery plugin. 
+        //Some implementations may be able to do
+        //better error correction in older IE if
+        //you specify the exports string value,
+        //which in this case would be
+        //exports: 'jQuery.fn.rotator'
+        'jquery.rotator': ['jquery'],
+
+        underscore: {
+            exports: '_'
+        },
+
+        backbone: {
+            deps: ['jquery', 'underscore'],
+            exports: 'Backbone'
+        }
+    }
+}
+```
