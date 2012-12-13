@@ -62,7 +62,7 @@ The package configuration object can either be:
 * Object: a configuration object that can have the following properties:
     * **name**: String. first segment of an absolute module ID (see String section immediately above).
     * **location**: String. Optional.
-    * **main**: The module ID to use inside the package for the "main module".
+    * **main**: String. Optional. Default value is "main". The module ID to use inside the package for the "main module". The value may have a ".js" at the end of it. In that case, the ".js" should be ignored by the loader. This is done to accommodate a package config style in use by some node packages.
 
 ```javascript
     packages: [
