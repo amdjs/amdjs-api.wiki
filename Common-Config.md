@@ -148,7 +148,7 @@ In this example if 'some/oldmodule' asks for 'foo', it will get 'foo1.0', where 
 
 ## config <a name="config"></a>
 
-A configuration object available to modules that match the absolute module ID listed in the config object. Modules with a matching module ID can access the configuration object via `module.config`, which is an Object value. The Object value is mutable.
+A configuration object available to modules that match the absolute module ID listed in the config object. Modules with a matching module ID can access the configuration object via `module.config`, which is an Object value. The Object value is mutable, and an Object value is always returned. If there is no explicit config set, calling `module.config()` will return an empty object, and not undefined.
 
 Example:
 
