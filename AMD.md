@@ -32,6 +32,11 @@ Module ids can be used to identify the module being defined, and they are also u
 
 The CommonJS module id properties quoted above are normally used for JavaScript modules.
 
+Relative module ID resolution examples:
+
+* if module 'a/b/c' asks for '../d', that resolves to 'a/d'
+* if module 'a/b/c' asks for './e', that resoles to 'a/b/c'
+
 If [[Loader-Plugins]] are supported in the AMD implementation, then "!" is used to separate the loader plugin's module id from the plugin's resource id. Since plugin resource ids can be extremely free-form, most characters should be allowed for plugin resource ids.
 
 ### dependencies <a name="define-dependencies"></a>
