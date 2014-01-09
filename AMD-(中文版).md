@@ -283,7 +283,7 @@ This specification reserves the global variable "define" for use in implementing
 <!--
 This specification reserves the global variable "require" for use by module loaders. Module loaders are free to use this global variable as they see fit. They may use the variable and add any properties or functions to it as desired for module loader specific functionality. They can also choose not to use "require" as well.
 -->
-本规范保留全局变量"require"被模块加载器使用。模块加载器可以自由的合适的情况下是哟娜个此全局变量。它可以使用这个变量或添加任何属性以完成模块加载器的特定功能。它同样也可以选择完全不使用"require"。
+本规范保留全局变量"require"被模块加载器使用。模块加载器可以在合适的情况下自由地使用该全局变量。它可以使用这个变量或添加任何属性以完成模块加载器的特定功能。它同样也可以选择完全不使用"require"。
 
 <!--
 # Usage notes <a name="usage"></a>
@@ -308,4 +308,4 @@ A version of this API started on the CommonJS wiki as a transport format, as Mod
 <!--
 AMD can be used as a transport format for CommonJS modules as long as the CommonJS module does not use computed, synchronous require('') calls. CommonJS code that use computed synchronous require('') code can be converted to use the callback-style [[require]] supported in most AMD loaders.
 -->
-AMD可以作为一个中转的版本作为CommonJS模块只要CommonJS咩有被用来同步的require调用。使用同步require调用的CommonJS代码可以被转换为使用回调风格的AMD模块加载器。
+AMD可以作为一个中转的版本作为CommonJS模块只要CommonJS没有被用来同步的require调用。使用同步require调用的CommonJS代码可以被转换为使用回调风格的AMD模块加载器。
