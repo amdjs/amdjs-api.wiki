@@ -1,5 +1,7 @@
 ## DRAFT, Not completed yet
 
+**This is a copy of the ["Common Config" document in the repo](https://github.com/amdjs/amdjs-api/blob/master/CommonConfig.md), kept here to maintain historical links. If this document differs from the one in the repo, the repo version is the correct one.**
+
 An AMD loader is not **required** to implement all of these configuration values, but if it does provide a capability that is satisfied by these configuration values, it should use these configuration names, structures and behavior.
 
 Some common terms:
