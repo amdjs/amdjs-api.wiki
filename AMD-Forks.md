@@ -10,10 +10,10 @@ Libraries should be listed in alphabetical order.
 
 ### Backbone
 
-* [amdjs/backbone](https://github.com/amdjs/backbone)
+* ~~[amdjs/backbone](https://github.com/amdjs/backbone)~~ The latest version of backbone has AMD support.
 
 ### Underscore
 
-* [amdjs/underscore](https://github.com/amdjs/underscore)
+* ~~[amdjs/underscore](https://github.com/amdjs/underscore)~~ The latest version of underscore has AMD support.
 
 
