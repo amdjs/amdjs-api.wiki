@@ -1,3 +1,5 @@
+**This is a copy of the ["require" document in the repo](https://github.com/amdjs/amdjs-api/blob/master/require.md), kept here to maintain historical links. If this document differs from the one in the repo, the repo version is the correct one.**
+
 The **require** function in an [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) implementation differs from the traditional [CommonJS require](http://wiki.commonjs.org/wiki/Modules/1.1.1#Require). There is a strong need for a callback-based require, since dynamically computed dependencies may load asynchronously.
 
 * [Tests](https://github.com/amdjs/amdjs-tests)
