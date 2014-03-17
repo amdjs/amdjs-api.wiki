@@ -1,5 +1,7 @@
 ## DRAFT, Not completed yet
 
+**This is a copy of the ["Loader Plugins" document in the repo](https://github.com/amdjs/amdjs-api/blob/master/LoaderPlugins.md), kept here to maintain historical links. If this document differs from the one in the repo, the repo version is the correct one.**
+
 Loader plugins extend an [AMD](https://github.com/amdjs/amdjs-api/wiki/AMD) implementation by allowing loading of resources that are not traditional JavaScript dependencies.
 
 The API is designed to allow running a loader plugin as part of an optimization tool so that some kinds of plugin resources to be inlined if it makes sense for that type of loader plugin to do so. Because of this capability, a loader plugin should be coded to be able to run in many kinds of JavaScript environments, like the browser, Node and/or Rhino.
