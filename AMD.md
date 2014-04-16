@@ -1,4 +1,3 @@
-
 **This is a copy of the ["AMD" document in the repo](https://github.com/amdjs/amdjs-api/blob/master/AMD.md), kept here to maintain historical links. If this document differs from the one in the repo, the repo version is the correct one.**
 
 The Asynchronous Module Definition (**AMD**) API specifies a mechanism for defining modules such that the module and its dependencies can be asynchronously loaded. This is particularly well suited for the browser environment where synchronous loading of modules incurs performance, usability, debugging, and cross-domain access problems.
@@ -38,7 +37,7 @@ The CommonJS module id properties quoted above are normally used for JavaScript 
 Relative module ID resolution examples:
 
 * if module `"a/b/c"` asks for `"../d"`, that resolves to `"a/d"`
-* if module `"a/b/c"` asks for `"./e"`, that resoles to `"a/b/e"`
+* if module `"a/b/c"` asks for `"./e"`, that resolves to `"a/b/e"`
 
 If [[Loader-Plugins]] are supported in the AMD implementation, then "!" is used to separate the loader plugin's module id from the plugin's resource id. Since plugin resource ids can be extremely free-form, most characters should be allowed for plugin resource ids.
 
