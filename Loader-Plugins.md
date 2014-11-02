@@ -62,7 +62,7 @@ An example plugin that does not do anything interesting, just does a normal requ
 
 ## normalize: function (resourceId, normalize) <a name="normalize"></a>
 
-A function to normalize the passed-in resource ID. Normalization of an module ID normally means converting relative paths, like './some/path' or '../another/path' to be non-relative, absolute IDs. This is useful in providing optimal caching and optimization, but it only needs to be implemented if:
+A function to normalize the passed-in resource ID. Normalization of a module ID normally means converting relative paths, like './some/path' or '../another/path' to be non-relative, absolute IDs. This is useful in providing optimal caching and optimization, but it only needs to be implemented if:
 
 * the resource IDs have complex normalization
 * only needed if the resource name is not a module name.
