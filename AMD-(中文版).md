@@ -3,16 +3,19 @@
 -->
 
 <!-- **This is a copy of the ["AMD" document in the repo](https://github.com/amdjs/amdjs-api/blob/master/AMD.md), kept here to maintain historical links. If this document differs from the one in the repo, the repo version is the correct one.** -->
-
-**本文是[源"AMD"文档](https://github.com/amdjs/amdjs-api/blob/master/AMD.md)的一份拷贝，以维护历史链接。文中任何与源文档不一致之处，以源文档为准。**
+<!--
+**本文是[源"AMD"文档](https://github.com/amdjs/amdjs-api/blob/master/AMD.md)的一份拷贝，以维护历史链接。文中任何与源文档不一致之处，以源文档为准。** 
+-->
+**本文是[源仓库里的"AMD"文档](https://github.com/amdjs/amdjs-api/blob/master/AMD.md)的一份拷贝，放在这里是用来维护历史链接。文中任何与源仓库里的文档不一致之处，以源仓库里的文档为准。**  
 
 <!-- The Asynchronous Module Definition (**AMD**) API specifies a mechanism for defining modules such that the module and its dependencies can be asynchronously loaded. This is particularly well suited for the browser environment where synchronous loading of modules incurs performance, usability, debugging, and cross-domain access problems. -->
-
-异步模块定义（**AMD**）的编程接口提供了定义模块，及异步加载该模块的依赖的机制。它非常适合于在浏览器环境中使用，浏览器的同步加载模块机制会带来性能、可用性、调试和跨域访问的问题。
+<!--
+异步模块定义（**AMD**）的编程接口提供了定义模块，及异步加载该模块的依赖的机制。它非常适合于在浏览器环境中使用，浏览器的同步加载模块机制会带来性能、可用性、调试和跨域访问的问题。-->
+异步模块定义规范（**AMD**）制定了定义模块的规则，这样模块和模块的依赖可以被异步加载。这和浏览器的异步加载模块的环境刚好适应（浏览器同步加载模块会导致性能、可用性、调试和跨域访问等问题）。  
 
 <!-- It is unrelated to the technology company [AMD](http://en.wikipedia.org/wiki/Advanced_Micro_Devices) and the processors it makes. -->
-
-与科技公司[AMD](http://en.wikipedia.org/wiki/Advanced_Micro_Devices) 及其制造的处理器无关。
+<!--与科技公司[AMD](http://en.wikipedia.org/wiki/Advanced_Micro_Devices) 及其制造的处理器无关。-->
+此AMD与科技公司[AMD](http://en.wikipedia.org/wiki/Advanced_Micro_Devices) 及其制造的AMD处理器无关。  
 
 <!-- * [Tests](https://github.com/amdjs/amdjs-tests)
 * [Discussion](https://groups.google.com/group/amd-implement) -->
