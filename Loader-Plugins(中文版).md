@@ -28,7 +28,8 @@
 
     define(['text!../templates/start.html'], function (template) {
         //do something with the template text string.
-    });```
+    });
+```
 
 下面是另外一个使用更加复杂的资源ID解构。这是一个人为的例子.它只选择第一个匹配到索引数组的模块ID名。因此，下面的impl变量的结果是'./b'所代表的模块:
 
@@ -37,13 +38,12 @@
 
     define(function (require) {
         var impl = require('index!1:./a:./b:./c');
-    });```
+    });
+```
 
 
 # API 使用说明
-
 ## load: function (resourceId, require, load, config) <a name="load"></a>
-
 
 load是用来加载资源的函数。为了能够加载插件，这是一个必需要实现的API方法。我们假设资源ID不需要特别的normalization (参见[normalize() method](#wiki-normalize)），下面是该方法的详细描述。
 
