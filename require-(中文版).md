@@ -24,8 +24,8 @@
 ```
 局部require也支持其他标准实现的API。
 
-全局require函数在作用于全局，和define()类似。
-全局require和局部require的有着相同的行为，包含以下特征：
+全局require函数作用于全局，和define()类似。
+全局require和局部require有着相同的行为，包含以下特征：
 
 * 模块ID应该认为是一个绝对的模块名称，而不是相对另一个模块的ID。
 * 只有在同步的时候，基于require的回调才可以立即的运行，因为它不可能在顶层通过require(String)的形式同步地加载模块
