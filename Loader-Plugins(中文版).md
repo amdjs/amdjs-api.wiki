@@ -78,7 +78,7 @@ load是用来加载资源的函数。为了能够加载插件，这是一个必�
 
 如果插件没有哦实现**normalize**，那么加载器将默认它是规则的模块ID,并且试图标准化该模块ID。
 
-The arguments passed to normalize:
+需要标准化的参数:
 
 * **resourceId**: string类型. 待标准化的资源ID.
 * **normalize**: Function类型.一个依照当前加载器的配置，使用标准的模块相对路径转化规制，将传入的字符串ID转化成标准化模块ID的函数。
