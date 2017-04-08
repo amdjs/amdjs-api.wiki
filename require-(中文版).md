@@ -9,7 +9,7 @@
 
 ## 局部require vs 全局require <a name="localGlobal"></a>
 
-**局部require**可以被解析成一个合符[AMD工厂函数规范](https://github.com/amdjs/amdjs-api/wiki/AMD#wiki-define)的require函数。
+**局部require**可以被解析成一个符合[AMD工厂函数规范](https://github.com/amdjs/amdjs-api/wiki/AMD#wiki-define)的require函数。
 
 例如：
 
