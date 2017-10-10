@@ -25,7 +25,7 @@
 
 <!-- # API Specification -->
 
-#API说明
+# API说明
 
 <!-- ## define() function <a name="define"></a> -->
 
