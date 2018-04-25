@@ -12,7 +12,7 @@
 
 ## 术语 <a name="terms"></a>
 
-**插件依赖(plugin dependency)**是指按照AMD规范的插件加载器来加载的依赖. 它的格式如下:
+**插件依赖(plugin dependency)** 是指按照AMD规范的插件加载器来加载的依赖. 它的格式如下:
 
     [Plugin Module ID]![resource ID]
 
