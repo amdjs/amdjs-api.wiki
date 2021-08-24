@@ -1,1 +1,0 @@
-define(id,dependence,factory)
